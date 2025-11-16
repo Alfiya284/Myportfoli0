@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Portfolio</title>
+
+  <!-- Font Awesome for skill icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(120deg, #00bcd4, #009688);
+      color: #fff;
+      scroll-behavior: smooth;
+    }
+
+    header {
+      width: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      padding: 15px 20px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      backdrop-filter: blur(8px);
+    }
+
+    header h1 {
+      font-size: 24px;
+      letter-spacing: 1px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+    }
+
+    nav ul li {
+      margin-left: 25px;
+    }
+
+    nav ul li a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 16px;
+      transition: color 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #00e0ff;
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 40px;
+      text-align: center;
+      padding: 120px 20px 60px;
+      background: linear-gradient(120deg, #009688, #00bcd4);
+    }
+
+    .hero-content {
+      flex: 1 1 200px;
+      animation: fadeInLeft 1.2s ease forwards;
+      opacity: 0;
+    }
+
+    .hero h2 {
+      font-size: 46px;
+    }
+
+    .hero p {
+      margin-top: 10px;
+      font-size: 25px;
+      color: #e0f7fa;
+    }
+
+    .hero button {
+      margin-top: 20px;
+      padding: 10px 25px;
+      background-color: #fff;
+      color: #009688;
+      font-weight: bold;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: transform 0.3s, background 0.3s, color 0.3s;
+    }
+
+    .hero button:hover {
+      background-color: #00e0ff;
+      color: white;
+      transform: scale(1.05);
+    }
+
+    .hero-img {
+      flex: 1 1 250px;
+      display: flex;
+      justify-content: center;
+      animation: fadeInRight 1.2s ease forwards;
+      opacity: 0;
+    }
+
+    .hero-img img {
+      width:350px;
+      height:350px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 5px solid #fff;
+      box-shadow: 0 0 20px rgba(255,255,255,0.3);
+      transition: transform 0.4s;
+    }
+
+    .hero-img img:hover {
+      transform: scale(1.07);
+    }
+
+    /* About Section */
+    .about {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      padding: 50px 20px 60px;
+      background-color: #fff;
+      color: #333;
+    }
+
+    .about-img {
+      flex: 1 1 300px;
+      display: flex;
+      justify-content: center;
+      animation: slideUp 1s ease forwards;
+      opacity: 0;
+    }
+
+    .about-img img {
+      width: 250px;
+      height: 250px;
+      object-fit: cover;
+      border-radius:100%;
+      border: 4px solid #009688;
+      box-shadow: 0 0 20px rgba(0,0,0,0.2);
+      transition: transform 0.4s;
+      margin-top: 100px;
+    }
+
+    .about-img img:hover {
+      transform: scale(1.05);
+    }
+
+    .about-text {
+      flex: 1 1 400px;
+      text-align: left;
+      padding: 20px;
+      animation: fadeInUp 1.2s ease forwards;
+      opacity: 0;
+    }
+
+    .about-text h2 {
+      text-align:left;
+      
+      font-size: 32px;
+      color: #009688;
+      margin-bottom: 15px;
+      text-decoration: underline;
+    }
+
+    .about-text p {
+      font-size: 18px;
+      line-height: 1.6;
+    }
+
+    /* Skills Section */
+    .skills {
+      background-color: #e0f7fa;
+      padding: 80px 20px;
+      text-align: center;
+      color: #333;
+    }
+
+    .skills h2 {
+      color: #009688;
+      margin-bottom: 20px;
+      animation: fadeInDown 1s ease forwards;
+      opacity: 0;
+    }
+
+    .skill-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+      margin-top: 30px;
+      animation: fadeIn 1.3s ease forwards;
+      opacity: 0;
+    }
+
+    .skill {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+      text-align: center;
+      width: 100px;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .skill:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+    }
+
+    .skill i {
+      font-size: 40px;
+      color: #009688;
+    }
+
+    .tooltip {
+      position: absolute;
+      bottom: 115%;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #009688;
+      color: #fff;
+      padding: 5px 10px;
+      border-radius: 5px;
+      font-size: 14px;
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+    }
+
+    .skill:hover .tooltip {
+      opacity: 1;
+    }
+
+    /* Keyframes for animations */
+    @keyframes fadeInLeft {
+      from {opacity: 0; transform: translateX(-50px);}
+      to {opacity: 1; transform: translateX(0);}
+    }
+
+    @keyframes fadeInRight {
+      from {opacity: 0; transform: translateX(50px);}
+      to {opacity: 1; transform: translateX(0);}
+    }
+
+    @keyframes fadeInUp {
+      from {opacity: 0; transform: translateY(50px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    @keyframes fadeInDown {
+      from {opacity: 0; transform: translateY(-50px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    @keyframes slideUp {
+      from {opacity: 0; transform: translateY(70px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+
+    .assignments {
+  background: #fff;
+  color: #333;
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.assignments h2 {
+  color: #009688;
+  margin-bottom: 40px;
+  font-size: 32px;
+  font-weight: 600;
+}
+
+/* Assignment card grid */
+.assignment-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+}
+
+/* Each assignment card (clickable link) */
+.assignment-card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  border: 2px solid #009688;
+  border-radius: 12px;
+  background: #e0f7fa;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+  overflow: hidden;
+  position: relative;
+}
+
+.assignment-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Header (assignment title) */
+.assignment-header {
+  text-align: center;
+  padding: 15px;
+  border-bottom: 1px solid #009688;
+}
+
+.assignment-header h3 {
+  font-size: 18px;
+  font-weight: bold;
+  color: #009688;
+  text-transform: uppercase;
+}
+
+/* Image section */
+.assignment-image {
+  position: relative;
+}
+
+.assignment-image img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 0 0 12px 12px;
+  transition: transform 0.4s ease;
+}
+
+.assignment-card:hover img {
+  transform: scale(1.05);
+}
+
+/* Hover overlay */
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 150, 136, 0.8);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 500;
+  border-radius: 0 0 12px 12px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.assignment-card:hover .overlay {
+  opacity: 1;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .assignment-header h3 {
+    font-size: 16px;
+  }
+  .assignment-image img {
+    height: 180px;
+  }
+}
+
+    /* Contact */
+    .contact {
+      background-color: #004d40;
+      color: white;
+      padding: 80px 20px;
+      text-align: center;
+    }
+
+    .contact h2 {
+      color: #00e0ff;
+      margin-bottom: 20px;
+    }
+
+    .contact form {
+      max-width: 500px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .contact input,
+    .contact textarea {
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+
+    .contact button {
+      background-color: #00e0ff;
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.3s, transform 0.3s;
+    }
+
+    .contact button:hover {
+      background-color: #00bcd4;
+      transform: scale(1.05);
+    }
+
+    footer {
+      background: #002d2d;
+      color:white;
+      text-align: center;
+      padding: 20px;
+      font-size: 18px;
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        flex-direction: column-reverse;
+      }
+
+      .hero h2 {
+        font-size: 32px;
+      }
+
+      .about {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      nav ul {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>My Portfolio</h1>
+    <nav>
+      <ul>
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero" id="hero">
+    <div class="hero-content">
+      <h2>Hello, I'm <span style="color:#fff700;">Alfiya Hawaldar</span></h2>
+      <p>Web Developer..!</p>
+      <button onclick="scrollToSection('assignments')">View My Work</button>
+    </div>
+    <div class="hero-img">
+      <img src="imgg.jpg" alt="Hero Image">
+    </div>
+  </section>
+
+  <!-- ABOUT SECTION -->
+  <section class="about" id="about">
+    <div class="about-img">
+      <img src="imgg.jpg" alt="About Me Image">
+    </div>
+    <div class="about-text">
+      <h2>About Me</h2><br><br><br>
+      <p>I am Alfiya Hawaldar. I am a Web Developer. I am a Bachelor of Computer Applications (BCA) graduate with a strong foundation 
+        in computer science and programming. Throughout my academic journey, I developed 
+        a passion for web development.  
+        I have hands-on experience with HTML, CSS, JavaScriptand SQL, which allow 
+        me to design and develop responsive, user-friendly, and efficient web applications.  
+        In addition to technical knowledge, I am a quick learner who adapts easily to new 
+        environments and enjoys working on challenging projects. My interests also extend 
+        to problem-solving, exploring new tools, and keeping up with the latest trends 
+        in technology.  
+      </p>
+    </div>
+  </section>
+
+  <!-- SKILLS SECTION -->
+  <section class="skills" id="skills">
+    <h2>My Skills</h2>
+    <div class="skill-list">
+      <div class="skill"><i class="fab fa-html5"></i><div class="tooltip">HTML5</div></div>
+      <div class="skill"><i class="fab fa-css3-alt"></i><div class="tooltip">CSS3</div></div>
+      <div class="skill"><i class="fab fa-js-square"></i><div class="tooltip">JavaScript</div></div>
+      <div class="skill"><i class="fab fa-react"></i><div class="tooltip">React.js</div></div>
+      <div class="skill"><i class="fab fa-git-alt"></i><div class="tooltip">Git</div></div>
+      <div class="skill"><i class="fab fa-node-js"></i><div class="tooltip">Node.js</div></div>
+    </div>
+  </section>
+
+  <!-- ASSIGNMENTS SECTION -->
+<section class="assignments" id="assignments">
+  <h2>My Assignments</h2>
+
+  <div class="assignment-cards">
+
+    <!-- Assignment 1 -->
+    <a href="index.html" target="_blank" class="assignment-card">
+      <div class="assignment-header">
+        <h3>MY PORTFOLIO</h3>
+      </div>
+      <div class="assignment-image">
+        <img src="portfolio.png" alt="My Portfolio Assignment">
+        <div class="overlay">View Assignment ↗</div>
+      </div>
+    </a>
+
+    <!-- Assignment 2 -->
+    <a href="weather.html" target="_blank" class="assignment-card">
+      <div class="assignment-header">
+        <h3>Weather Fetch</h3>
+      </div>
+      <div class="assignment-image">
+        <img src="weather.png" alt="Product Fetch Assignment">
+        <div class="overlay">View Assignment ↗</div>
+      </div>
+    </a>
+
+    <!-- Assignment 3 -->
+    <a href="calc.html" target="_blank" class="assignment-card">
+      <div class="assignment-header">
+        <h3>Calculator </h3>
+      </div>
+      <div class="assignment-image">
+        <img src="calc.jpg" alt="Calculator Assignment">
+        <div class="overlay">View Assignment ↗</div>
+      </div>
+    </a>
+
+    <!-- Assignment 4 -->
+    <a href="postal.html" target="_blank" class="assignment-card">
+      <div class="assignment-header">
+        <h3>Postal Fetch</h3>
+      </div>
+      <div class="assignment-image">
+        <img src="postal.png" alt="Calculator Assignment">
+        <div class="overlay">View Assignment ↗</div>
+      </div>
+    </a>
+
+    <!-- Assignment 5 -->
+    <a href="luckyd.html" target="_blank" class="assignment-card">
+      <div class="assignment-header">
+        <h3>Wheel Spinner</h3>
+      </div>
+      <div class="assignment-image">
+        <img src="spin.png" alt="Calculator Assignment">
+        <div class="overlay">View Assignment ↗</div>
+      </div>
+    </a>
+
+    <!-- Assignment 6 -->
+    <a href="imged.html" target="_blank" class="assignment-card">
+      <div class="assignment-header">
+        <h3>Image Editor</h3>
+      </div>
+      <div class="assignment-image">
+        <img src="imgedit.png" alt="Calculator Assignment">
+        <div class="overlay">View Assignment ↗</div>
+      </div>
+    </a>
+
+    <!-- Assignment 7 -->
+    <a href="texte.html" target="_blank" class="assignment-card">
+      <div class="assignment-header">
+        <h3>Text Editor</h3>
+      </div>
+      <div class="assignment-image">
+        <img src="teditor.png" alt="Calculator Assignment">
+        <div class="overlay">View Assignment ↗</div>
+      </div>
+    </a>
+
+    <!-- Assignment 8-->
+    <a href="aadhar.html" target="_blank" class="assignment-card">
+      <div class="assignment-header">
+        <h3>Aadhar Enrolment</h3>
+      </div>
+      <div class="assignment-image">
+        <img src="aadhar.jpg" alt="Calculator Assignment">
+        <div class="overlay">View Assignment ↗</div>
+      </div>
+    </a>
+
+</div>
+</section>
+
+  <!-- CONTACT SECTION -->
+  <section class="contact" id="contact">
+    <h2>Contact Me</h2>
+    <form onsubmit="sendMessage(event)">
+      <input type="text" placeholder="Your Name" required />
+      <input type="email" placeholder="Your Email" required />
+      <textarea rows="4" placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <footer>
+   Provided by WEBDEV Alfiya Hawaldar
+  </footer>
+
+  <script>
+    function scrollToSection(id) {
+      document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function sendMessage(e) {
+      e.preventDefault();
+      alert("Message sent! (Form demo only)");
+    }
+
+    // Reveal animations on scroll
+    const animatedSections = document.querySelectorAll(".hero-content, .hero-img, .about-img, .about-text, .skills h2, .skill-list, .projects h2, .project-grid");
+
+    function revealOnScroll() {
+      animatedSections.forEach(sec => {
+        const pos = sec.getBoundingClientRect().top;
+        const screenPos = window.innerHeight / 1.3;
+        if (pos < screenPos) {
+          sec.style.opacity = "1";
+        }
+      });
+    }
+
+    window.addEventListener("scroll", revealOnScroll);
+  </script>
+</body>
+</html>
